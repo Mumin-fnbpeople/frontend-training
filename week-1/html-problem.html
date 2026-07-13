@@ -229,8 +229,86 @@ footer {
   color: var(--muted);
 }
 
+.practice-section {
+  margin-top: 56px;
+}
+
+.practice-section h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.practice-intro {
+  margin: 0 0 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.practice-item {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.practice-item h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.practice-item > p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.practice-demo {
+  min-height: 92px;
+  padding: 14px;
+  border: 1px solid #cdd5df;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.practice-demo label {
+  margin-top: 8px;
+}
+
+.practice-demo button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.practice-demo a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.tag-hint {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #e5eaf0;
+  color: #3b4654;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
 @media (max-width: 760px) {
   .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .practice-grid {
     grid-template-columns: 1fr;
   }
 
@@ -324,6 +402,66 @@ footer {
       </div>
     </aside>
   </div>
+
+  <section class="practice-section" id="html-practice">
+    <h2>HTML 속성 실험장</h2>
+    <p class="practice-intro">
+      요소 선택 도구로 문제 요소를 찾고, 우클릭 → Edit attribute 또는 Edit as HTML로
+      표시된 속성 하나만 고쳐 보세요.
+    </p>
+
+    <div class="practice-grid">
+      <article class="practice-item">
+        <h3>1. 이름을 눌러도 입력창이 선택되지 않아요</h3>
+        <p><code>label</code>의 <code>for</code>와 input의 <code>id</code>를 같게 만들어 보세요.</p>
+        <div class="practice-demo">
+          <label for="customer-email">고객 이름</label>
+          <input id="customer-name" type="text" placeholder="이름 입력" />
+        </div>
+        <span class="tag-hint">for="customer-email" → for="customer-name"</span>
+      </article>
+
+      <article class="practice-item">
+        <h3>2. 버튼을 클릭할 수 없어요</h3>
+        <p>Elements 탭에서 버튼의 <code>disabled</code> 속성을 지워 보세요.</p>
+        <div class="practice-demo">
+          <button type="button" class="primary" disabled>주문 접수</button>
+        </div>
+        <span class="tag-hint">disabled 삭제</span>
+      </article>
+
+      <article class="practice-item">
+        <h3>3. 이름이 비밀번호처럼 보여요</h3>
+        <p>입력창의 <code>type</code>을 <code>password</code>에서 <code>text</code>로 바꿔 보세요.</p>
+        <div class="practice-demo">
+          <label for="staff-name">담당자 이름</label>
+          <input id="staff-name" type="password" value="김프론트" />
+        </div>
+        <span class="tag-hint">type="password" → type="text"</span>
+      </article>
+
+      <article class="practice-item">
+        <h3>4. 링크가 엉뚱한 곳을 가리켜요</h3>
+        <p><code>href</code>를 이 실험장의 id인 <code>#html-practice</code>로 바꿔 보세요.</p>
+        <div class="practice-demo">
+          <a href="#missing-section">HTML 실험장으로 이동</a>
+        </div>
+        <span class="tag-hint">href="#missing-section" → href="#html-practice"</span>
+      </article>
+
+      <article class="practice-item">
+        <h3>5. 도움말이 처음부터 펼쳐지지 않아요</h3>
+        <p><code>details</code> 요소에 <code>open</code> 속성을 추가해 보세요.</p>
+        <div class="practice-demo">
+          <details>
+            <summary>주문 취소 방법</summary>
+            <p>주문 상세 화면에서 취소 버튼을 누릅니다.</p>
+          </details>
+        </div>
+        <span class="tag-hint">&lt;details open&gt;</span>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer>

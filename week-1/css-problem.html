@@ -131,7 +131,7 @@
       .link-button {
         border: 0;
         border-radius: var(--radius);
-        padding: 13px 18px;
+        padding: 12px 16px;
         font-size: 15px;
         font-weight: 700;
         cursor: pointer;
@@ -228,8 +228,159 @@
         color: var(--muted);
       }
 
+      .devtools-guide {
+        margin-top: 56px;
+      }
+
+      .devtools-guide h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+
+      .devtools-guide > p {
+        margin: 0 0 20px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .devtools-steps {
+        margin: 0 0 28px;
+        padding: 18px 20px 18px 40px;
+        border: 1px dashed #9dbce8;
+        border-radius: 14px;
+        background: #f1f7ff;
+        line-height: 1.8;
+      }
+
+      .devtools-steps code,
+      .selector {
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: #e5eaf0;
+        color: #3b4654;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+
+      .playground-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .playground-card {
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+      }
+
+      .playground-card h3 {
+        margin: 10px 0 6px;
+        font-size: 17px;
+      }
+
+      .playground-card > p {
+        min-height: 44px;
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .demo-area {
+        min-height: 118px;
+        padding: 14px;
+        border: 1px solid #cdd5df;
+        border-radius: 12px;
+        background: #f8fafc;
+      }
+
+      .demo-small-title {
+        margin: 0 0 8px;
+        color: #c5cbd3;
+        font-size: 10px;
+      }
+
+      .demo-small-title + p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .demo-cramped-box {
+        padding: 2px;
+        border: 1px solid var(--primary);
+        border-radius: 0;
+        background: #fff;
+      }
+
+      .demo-cramped-box strong,
+      .demo-cramped-box span {
+        display: block;
+      }
+
+      .demo-cramped-box span {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .demo-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .demo-actions button {
+        min-height: 40px;
+        padding: 9px 14px;
+      }
+
+      .demo-hidden-notice {
+        display: none;
+        margin: 0;
+        padding: 12px;
+        border-radius: 10px;
+        background: #eaf8f1;
+        color: var(--success);
+        font-weight: 700;
+      }
+
+      .demo-wrong-align {
+        margin: 0;
+        text-align: right;
+        line-height: 1.6;
+      }
+
+      .challenge {
+        grid-column: 1 / -1;
+      }
+
+      .challenge-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .challenge-list li {
+        padding: 8px 11px;
+        border-radius: 999px;
+        background: #edf1f5;
+        color: #4e5968;
+        font-size: 13px;
+      }
+
       @media (max-width: 760px) {
         .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .playground-grid {
           grid-template-columns: 1fr;
         }
 
@@ -240,9 +391,13 @@
         .button-row button {
           flex: 1;
         }
+
+        .challenge {
+          grid-column: auto;
+        }
       }
 
-      button.primary {
+      .button-row button.primary {
         width: 34px;
         height: 28px;
         padding: 0;
@@ -345,6 +500,102 @@
           </div>
         </aside>
       </div>
+
+      <section class="devtools-guide" aria-labelledby="devtools-title">
+        <h2 id="devtools-title">개발자도구 CSS 실험장</h2>
+        <p>
+          일부러 문제가 생기게 만든 예제입니다. 화면에서 요소를 선택한 뒤 CSS를
+          하나씩 껐다 켜며 어떤 선언이 증상을 만드는지 찾아보세요.
+        </p>
+
+        <ol class="devtools-steps">
+          <li><code>F12</code> 또는 <code>⌥ + ⌘ + I</code>로 개발자도구를 엽니다.</li>
+          <li>요소 선택 도구로 아래의 문제 영역을 클릭합니다.</li>
+          <li><code>Styles</code> 탭에서 CSS 왼쪽 체크박스를 끄거나 값을 수정합니다.</li>
+          <li>새로고침하면 원래 문제 상태로 돌아옵니다.</li>
+        </ol>
+
+        <div class="playground-grid">
+          <article class="playground-card">
+            <span class="selector">.demo-small-title</span>
+            <h3>1. 제목이 너무 작고 흐려요</h3>
+            <p>
+              <code>font-size</code>를 20px로, <code>color</code>를 검은색으로 바꿔 보세요.
+              숫자나 색상 칸을 클릭해서 직접 고칠 수 있습니다.
+            </p>
+            <div class="demo-area">
+              <h4 class="demo-small-title">오늘의 인기 메뉴</h4>
+              <p>고객이 가장 많이 주문한 메뉴입니다.</p>
+            </div>
+          </article>
+
+          <article class="playground-card">
+            <span class="selector">.demo-cramped-box</span>
+            <h3>2. 내용이 테두리에 붙어 있어요</h3>
+            <p>
+              <code>padding</code>을 16px로 바꿔 보세요. 이어서
+              <code>border-radius</code>도 12px로 바꾸면 어떻게 보일까요?
+            </p>
+            <div class="demo-area">
+              <div class="demo-cramped-box">
+                <strong>배달 주문</strong>
+                <span>도착 예정: 20분 뒤</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="playground-card">
+            <span class="selector">.demo-actions</span>
+            <h3>3. 버튼을 한 줄로 놓고 싶어요</h3>
+            <p>
+              <code>flex-direction: column</code>을 <code>row</code>로 바꿔 보세요.
+              <code>gap</code> 숫자도 바꾸며 버튼 사이 간격을 확인해 보세요.
+            </p>
+            <div class="demo-area">
+              <div class="demo-actions">
+                <button type="button" class="secondary">취소</button>
+                <button type="button" class="primary">확인</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="playground-card">
+            <span class="selector">.demo-hidden-notice</span>
+            <h3>4. 안내 문구가 안 보여요</h3>
+            <p>
+              <code>display: none</code>의 체크를 꺼 보세요. 다시 켠 뒤 값을
+              <code>block</code>으로 직접 바꿔 봐도 좋습니다.
+            </p>
+            <div class="demo-area">
+              <p class="demo-hidden-notice">저장이 완료되었습니다.</p>
+            </div>
+          </article>
+
+          <article class="playground-card">
+            <span class="selector">.demo-wrong-align</span>
+            <h3>5. 설명이 엉뚱한 쪽에 붙었어요</h3>
+            <p>
+              <code>text-align</code>을 <code>left</code>나 <code>center</code>로
+              바꾸며 글자 정렬이 어떻게 달라지는지 확인해 보세요.
+            </p>
+            <div class="demo-area">
+              <p class="demo-wrong-align">주문 내용을 확인한 뒤 저장해 주세요.</p>
+            </div>
+          </article>
+
+          <article class="playground-card challenge">
+            <span class="selector">추가 도전</span>
+            <h3>개발자도구로 더 해보기</h3>
+            <p>정답이 하나가 아닌 실험입니다. 바꾼 값은 새로고침 전까지 안전하게 유지됩니다.</p>
+            <ul class="challenge-list">
+              <li>--primary를 좋아하는 색으로 바꾸기</li>
+              <li>.card의 배경색 바꾸기</li>
+              <li>.page-title의 글자 크기 바꾸기</li>
+              <li>저장 버튼의 width와 height 끄기</li>
+            </ul>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer>

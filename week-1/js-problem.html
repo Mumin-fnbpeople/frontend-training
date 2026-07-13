@@ -228,8 +228,97 @@
         color: var(--muted);
       }
 
+      .js-practice {
+        margin-top: 56px;
+      }
+
+      .js-practice h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+
+      .js-practice-intro {
+        margin: 0 0 20px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .js-practice-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .js-practice-item {
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+      }
+
+      .js-practice-item h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+
+      .js-practice-item > p {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .js-demo {
+        min-height: 112px;
+        padding: 14px;
+        border: 1px solid #cdd5df;
+        border-radius: 12px;
+        background: #f8fafc;
+      }
+
+      .js-demo input {
+        margin-bottom: 8px;
+      }
+
+      .js-demo button {
+        padding: 10px 14px;
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .js-result {
+        margin: 12px 0 0;
+        font-weight: 700;
+      }
+
+      .js-answer {
+        display: none;
+        margin: 12px 0 0;
+        color: var(--success);
+      }
+
+      .js-answer.show {
+        display: block;
+      }
+
+      .console-hint {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: #e5eaf0;
+        color: #3b4654;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+
       @media (max-width: 760px) {
         .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .js-practice-grid {
           grid-template-columns: 1fr;
         }
 
@@ -326,6 +415,69 @@
           </div>
         </aside>
       </div>
+
+      <section class="js-practice">
+        <h2>JavaScript 동작 실험장</h2>
+        <p class="js-practice-intro">
+          먼저 버튼을 누르거나 값을 입력해 실제 증상을 확인하세요. 그다음 개발자도구의
+          Console에서 빨간 오류를 찾고, Sources에서 아래 선택자나 값을 검색해 보세요.
+        </p>
+
+        <div class="js-practice-grid">
+          <article class="js-practice-item">
+            <h3>1. 인사 버튼을 누르면 오류가 나요</h3>
+            <p>버튼을 누른 뒤 Console을 확인하세요. 결과 영역의 id가 서로 다릅니다.</p>
+            <div class="js-demo">
+              <button type="button" id="greet-button">인사하기</button>
+              <p class="js-result" id="greet-output">결과가 여기에 나옵니다.</p>
+            </div>
+            <span class="console-hint">#greeting-output → #greet-output</span>
+          </article>
+
+          <article class="js-practice-item">
+            <h3>2. 입력한 이름이 표시되지 않아요</h3>
+            <p>input의 글자는 <code>textContent</code>가 아니라 <code>value</code>로 읽습니다.</p>
+            <div class="js-demo">
+              <input id="name-input" type="text" value="크리드" />
+              <button type="button" id="name-button">이름 표시</button>
+              <p class="js-result" id="name-output">이름: -</p>
+            </div>
+            <span class="console-hint">nameInput.textContent → nameInput.value</span>
+          </article>
+
+          <article class="js-practice-item">
+            <h3>3. 더하기 버튼인데 숫자가 줄어요</h3>
+            <p>버튼을 여러 번 눌러 보고 코드의 <code>--</code>를 <code>++</code>로 바꿔 보세요.</p>
+            <div class="js-demo">
+              <button type="button" id="count-button">1 더하기</button>
+              <p class="js-result">현재 숫자: <span id="count-output">0</span></p>
+            </div>
+            <span class="console-hint">count-- → count++</span>
+          </article>
+
+          <article class="js-practice-item">
+            <h3>4. 답변 보기 버튼이 작동하지 않아요</h3>
+            <p>JavaScript가 추가하는 클래스와 CSS가 기다리는 클래스 이름을 비교해 보세요.</p>
+            <div class="js-demo">
+              <button type="button" id="answer-button">답변 보기</button>
+              <p class="js-answer" id="answer-output">정답: 주문 관리 메뉴입니다.</p>
+            </div>
+            <span class="console-hint">toggle("open") → toggle("show")</span>
+          </article>
+
+          <article class="js-practice-item">
+            <h3>5. 10 + 20이 1020으로 나와요</h3>
+            <p>input 값은 문자열입니다. 더하기 전에 <code>Number()</code>로 숫자로 바꿔 보세요.</p>
+            <div class="js-demo">
+              <input id="first-number" type="number" value="10" aria-label="첫 번째 숫자" />
+              <input id="second-number" type="number" value="20" aria-label="두 번째 숫자" />
+              <button type="button" id="sum-button">더하기</button>
+              <p class="js-result">결과: <span id="sum-output">-</span></p>
+            </div>
+            <span class="console-hint">Number(first.value) + Number(second.value)</span>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -351,6 +503,43 @@
 
       // 실습용 오류:
       // 저장 버튼 대신 존재하지 않는 미리보기 버튼에 이벤트를 연결하고 있습니다.
+    </script>
+
+    <script>
+      document.querySelector("#greet-button").addEventListener("click", () => {
+        document.querySelector("#greeting-output").textContent = "안녕하세요!";
+      });
+    </script>
+
+    <script>
+      const nameInput = document.querySelector("#name-input");
+      document.querySelector("#name-button").addEventListener("click", () => {
+        document.querySelector("#name-output").textContent =
+          `이름: ${nameInput.textContent}`;
+      });
+    </script>
+
+    <script>
+      let count = 0;
+      document.querySelector("#count-button").addEventListener("click", () => {
+        count--;
+        document.querySelector("#count-output").textContent = count;
+      });
+    </script>
+
+    <script>
+      document.querySelector("#answer-button").addEventListener("click", () => {
+        document.querySelector("#answer-output").classList.toggle("open");
+      });
+    </script>
+
+    <script>
+      const firstNumber = document.querySelector("#first-number");
+      const secondNumber = document.querySelector("#second-number");
+      document.querySelector("#sum-button").addEventListener("click", () => {
+        document.querySelector("#sum-output").textContent =
+          firstNumber.value + secondNumber.value;
+      });
     </script>
   </body>
 </html>
