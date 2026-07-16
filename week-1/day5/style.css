@@ -1,55 +1,159 @@
+/* ============================================================
+   style.css — 화면의 "모양"을 담당합니다.
+   색, 여백, 크기처럼 어떻게 보일지를 정합니다.
+   ============================================================ */
+
+/* :root = 페이지 전체에서 쓸 "색 이름표"를 모아 두는 곳입니다.
+   여기서 한 번만 정하면 아래에서 var(--이름)으로 꺼내 씁니다.
+   색을 바꾸고 싶으면 이 두 줄만 고치면 버튼·포커스가 한 번에 바뀝니다. */
 :root {
-  --primary-color: #2563eb;
-  --surface-color: #ffffff;
-  --background-color: #f3f6fb;
-  --text-color: #172033;
-  --muted-color: #667085;
+  --main: #2563eb;      /* 기본 강조색(파랑) */
+  --main-dark: #1d4ed8; /* 마우스를 올렸을 때 쓸 진한 파랑 */
 }
 
-* { box-sizing: border-box; }
+/* body = 페이지 전체. 기본 글꼴과 글자색을 정합니다. */
 body {
+  margin: 0;                                        /* 브라우저 기본 여백 제거 */
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  color: #222;
+  line-height: 1.5;                                 /* 줄 간격 */
+}
+
+/* 내용을 가운데로 모으고 좌우 여백을 줍니다. */
+.page {
+  max-width: 560px;   /* 너무 넓어지지 않도록 최대 너비 제한 */
+  margin: 0 auto;     /* 좌우 auto = 가운데 정렬 */
+  padding: 32px 20px; /* 위아래 32px, 좌우 20px 안쪽 여백 */
+}
+
+/* 제목 영역 */
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+
+.desc {
+  margin: 0 0 20px;
+  color: #666;        /* 설명 글은 조금 연한 회색 */
+}
+
+/* 입력 영역: 입력창·선택·버튼을 가로로 나란히 배치 */
+.form {
+  display: flex;      /* 가로 한 줄로 배치 */
+  gap: 8px;           /* 요소 사이 간격 */
+  margin-bottom: 16px;
+}
+
+/* 입력창만 남는 공간을 모두 차지하게 넓힙니다. */
+#item-name {
+  flex: 1;
+}
+
+/* 입력창·선택·버튼의 공통 모양 */
+input,
+select,
+button {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px; /* 모서리를 살짝 둥글게 */
+}
+
+/* 선택 상자(select)의 화살표가 오른쪽 끝에 딱 붙는 문제를 고칩니다.
+   - appearance: none = 브라우저가 그려 주는 기본 화살표를 끕니다.
+   - background-image = 우리가 원하는 위치에 화살표(∨)를 직접 그립니다.
+   - padding-right = 화살표와 겹치지 않게 오른쪽 안쪽 여백을 넉넉히 줍니다. */
+select {
+  -webkit-appearance: none; /* 사파리·크롬용 */
+  appearance: none;         /* 표준 */
+  padding-right: 34px;      /* 화살표가 놓일 오른쪽 공간 확보 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;         /* 화살표는 한 번만 */
+  background-position: right 12px center; /* 오른쪽에서 12px 안쪽, 세로 가운데 */
+}
+
+/* 입력창·선택 상자를 클릭(포커스)했을 때의 테두리 색을 바꿉니다.
+   - :focus = 그 요소가 지금 선택되어 입력을 받는 상태
+   - outline: none = 브라우저 기본 파란 테두리를 끕니다.
+   - border-color = 테두리를 앱 색(파랑)으로
+   - box-shadow = 테두리 바깥으로 은은한 강조 테두리를 한 겹 더 줍니다. */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--main);                   /* 위 :root에서 정한 파란색 */
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); /* 연한 파란 광선 */
+}
+
+/* 버튼만 색을 넣어 눈에 띄게 합니다. */
+button {
+  border: 0;
+  color: #fff;
+  background: var(--main); /* :root에서 정한 파란색 */
+  cursor: pointer;         /* 마우스를 올리면 손가락 모양 */
+}
+
+/* :hover = 마우스를 요소 위에 "올렸을 때"만 적용되는 규칙입니다.
+   버튼에 올리면 색이 살짝 진해져서 "누를 수 있다"는 느낌을 줍니다. */
+button:hover {
+  background: var(--main-dark);
+}
+
+/* 담은 개수 문구는 굵게 */
+.count {
+  font-weight: 700;
+}
+
+/* 담은 물건이 없을 때 보여 주는 안내 문구.
+   연한 회색 + 가운데 정렬로 눈에 튀지 않게 합니다.
+   물건이 생기면 JavaScript가 class를 붙여 숨깁니다(아래 .hidden). */
+.empty-note {
+  margin: 8px 0;
+  color: #999;
+  text-align: center;
+}
+
+/* .hidden = 이 class가 붙은 요소는 화면에서 사라집니다.
+   display: none = "아예 없는 것처럼" 자리까지 차지하지 않게 숨김. */
+.hidden {
+  display: none;
+}
+
+/* 목록: 기본 점(•)과 여백을 없앱니다. */
+.cart-list {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text-color);
-  background: var(--background-color);
+  padding: 0;
+  list-style: none;
 }
-.page { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
-.hero { margin-bottom: 28px; }
-.eyebrow { margin: 0 0 8px; color: var(--primary-color); font-weight: 800; letter-spacing: .12em; }
-h1 { margin: 0 0 12px; font-size: clamp(36px, 6vw, 64px); }
-h2 { margin: 0 0 18px; font-size: 24px; }
-.hero > p:last-child, .flow-step p, .file-grid p { color: var(--muted-color); }
-.status-card, .flow-section, .file-section {
-  margin-top: 20px;
-  padding: 28px;
-  border: 1px solid #dce3ef;
-  border-radius: 20px;
-  background: var(--surface-color);
-  box-shadow: 0 12px 32px rgba(23,32,51,.06);
+
+/* 목록 항목 하나(li): 이름·분류·삭제 버튼을 가로로 배치 */
+.cart-list li {
+  display: flex;
+  align-items: center;          /* 세로 가운데 정렬 */
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee; /* 항목 사이 구분선 */
 }
-.address-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 0; }
-.address-grid div { padding: 16px; border-radius: 14px; background: #f8fafc; }
-dt { margin-bottom: 6px; color: var(--muted-color); font-size: 13px; }
-dd { margin: 0; font-weight: 700; word-break: break-all; }
-.server-message { margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: #eff6ff; color: #1d4ed8; font-weight: 700; }
-.flow { display: flex; align-items: stretch; gap: 10px; }
-.flow-step { flex: 1; padding: 18px; border: 2px solid #dce3ef; border-radius: 16px; transition: .2s ease; }
-.flow-step span { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 12px; border-radius: 50%; background: #e8eef8; font-weight: 800; }
-.flow-step strong { display: block; margin-bottom: 6px; }
-.flow-step p { margin: 0; font-size: 14px; }
-.flow-step.active { border-color: var(--primary-color); transform: translateY(-4px); }
-.flow-step.active span { color: white; background: var(--primary-color); }
-.arrow { display: grid; place-items: center; font-size: 24px; color: #98a2b3; }
-button { margin-top: 22px; padding: 14px 20px; border: 0; border-radius: 12px; color: white; background: var(--primary-color); font-size: 16px; font-weight: 800; cursor: pointer; }
-.flow-result { margin: 14px 0 0; font-weight: 700; }
-.file-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
-.file-grid article { padding: 20px; border-radius: 16px; background: #f8fafc; }
-.file-grid code, .file-grid strong { display: block; }
-.file-grid code { margin-bottom: 12px; color: var(--primary-color); font-weight: 800; }
-.file-grid strong { margin-bottom: 8px; font-size: 20px; }
-.file-grid p { margin: 0; line-height: 1.55; }
-@media (max-width: 800px) {
-  .flow, .file-grid, .address-grid { grid-template-columns: 1fr; }
-  .flow { display: grid; }
-  .arrow { transform: rotate(90deg); }
+
+/* 이름이 남는 공간을 차지해 삭제 버튼이 오른쪽 끝으로 밀립니다. */
+.cart-list .name {
+  flex: 1;
+}
+
+.cart-list .category {
+  font-size: 13px;
+  color: #666;
+}
+
+/* 목록 안의 삭제 버튼은 작고 회색으로 */
+.cart-list button {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #999;
+}
+
+/* 하단 영역: 가운데 정렬, 연한 색 */
+.footer {
+  margin-top: 32px;
+  text-align: center;
+  color: #888;
 }

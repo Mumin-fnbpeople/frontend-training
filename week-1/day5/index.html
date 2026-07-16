@@ -3,52 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>로컬 실행 실험실</title>
+  <title>오늘의 장바구니</title>
+  <!-- style.css를 연결합니다. (화면의 "모양"을 담당) -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- main = 이 페이지의 주요 내용 전체 -->
   <main class="page">
-    <header class="hero">
-      <p class="eyebrow">DAY 5 PRACTICE</p>
-      <h1 id="page-title">로컬 실행 실험실</h1>
-      <p>브라우저가 내 컴퓨터의 로컬 서버에 요청하고 화면을 받는 과정을 확인합니다.</p>
+
+    <!-- 제목 영역 -->
+    <header>
+      <h1 id="page-title">오늘의 장바구니</h1>
+      <p class="desc">물건 이름을 쓰고 분류를 고른 뒤 담기를 눌러 보세요.</p>
     </header>
 
-    <section class="status-card">
-      <h2>지금 보고 있는 주소</h2>
-      <dl class="address-grid">
-        <div><dt>전체 주소</dt><dd id="full-url">-</dd></div>
-        <div><dt>통신 방식</dt><dd id="protocol">-</dd></div>
-        <div><dt>컴퓨터</dt><dd id="host">-</dd></div>
-        <div><dt>포트</dt><dd id="port">-</dd></div>
-      </dl>
-      <p id="server-message" class="server-message">주소 정보를 확인하는 중입니다.</p>
+    <!-- 입력 영역: 입력창 + 선택 상자 + 버튼 -->
+    <section class="form">
+      <!-- 물건 이름을 적는 입력창 -->
+      <input id="item-name" type="text" placeholder="예: 우유" />
+      <!-- 분류를 고르는 선택 상자(select). option 하나가 선택지 하나입니다. -->
+      <select id="item-category">
+        <option value="식료품">식료품</option>
+        <option value="생활용품">생활용품</option>
+        <option value="간식">간식</option>
+      </select>
+      <!-- 누르면 script.js의 동작이 실행되는 버튼 -->
+      <button id="add-button" type="button">담기</button>
     </section>
 
-    <section class="flow-section">
-      <h2>화면이 만들어지는 흐름</h2>
-      <div class="flow" aria-label="로컬 실행 흐름">
-        <article class="flow-step"><span>1</span><strong>브라우저</strong><p>주소로 파일을 요청</p></article>
-        <div class="arrow">→</div>
-        <article class="flow-step"><span>2</span><strong>Live Server</strong><p>프로젝트 파일을 찾음</p></article>
-        <div class="arrow">→</div>
-        <article class="flow-step"><span>3</span><strong>HTML·CSS·JS</strong><p>파일을 브라우저에 전달</p></article>
-        <div class="arrow">→</div>
-        <article class="flow-step"><span>4</span><strong>화면</strong><p>브라우저가 해석해 표시</p></article>
-      </div>
-      <button id="flow-button" type="button">요청 흐름 확인</button>
-      <p id="flow-result" class="flow-result">버튼을 눌러 흐름을 확인하세요.</p>
-    </section>
+    <!-- 담은 개수 표시. 숫자 부분(#count)만 JavaScript가 바꿔 줍니다. -->
+    <p class="count">담은 물건: <span id="count">0</span>개</p>
 
-    <section class="file-section">
-      <h2>파일별 역할</h2>
-      <div class="file-grid">
-        <article><code>index.html</code><strong>구조</strong><p>제목과 카드처럼 화면에 무엇이 있는지 정합니다.</p></article>
-        <article><code>style.css</code><strong>모양</strong><p>색상, 간격, 크기처럼 어떻게 보일지 정합니다.</p></article>
-        <article><code>script.js</code><strong>동작</strong><p>버튼을 눌렀을 때 어떤 일이 생길지 정합니다.</p></article>
-      </div>
-    </section>
+    <!-- 담은 물건이 하나도 없을 때 보여 줄 안내 문구.
+         물건이 생기면 JavaScript가 이 문구를 숨깁니다. -->
+    <p id="empty-note" class="empty-note">아직 담은 물건이 없어요. 위에서 담아 보세요.</p>
+
+    <!-- 담은 물건이 쌓이는 목록. 처음엔 비어 있고 JavaScript가 채웁니다. -->
+    <ul id="cart-list" class="cart-list"></ul>
   </main>
+
+  <!-- script.js를 연결합니다. (화면의 "동작"을 담당) -->
+  <!-- body 맨 아래에 두어 위 요소들이 먼저 만들어진 뒤 실행되게 합니다. -->
   <script src="script.js"></script>
 </body>
 </html>
