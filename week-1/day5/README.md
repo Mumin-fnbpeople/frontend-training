@@ -5,7 +5,6 @@
 - `index.html`: 화면의 구조 (제목 · 입력창 · 선택 · 버튼 · 목록)
 - `style.css`: 화면의 모양
 - `script.js`: 화면의 동작
-- `images/logo.svg`: 화면에서 요청하는 이미지 파일
 
 ## 실행 방법
 
@@ -39,7 +38,6 @@
 - 문서 요청
 - `style.css`
 - `script.js`
-- `images/logo.svg`
 
 각 요청의 Status가 `200`인지 확인합니다.
 
