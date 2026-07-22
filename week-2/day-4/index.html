@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>폼 - 실습</title>
+  </head>
+  <body>
+    <h1>폼 작성</h1>
+
+    <form id="form">
+      <!-- 1. 제목 입력 -->
+      <div>
+        <label for="title">제목</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="제목을 입력하세요."
+          required
+        />
+      </div>
+
+      <!-- 2. 카테고리 선택 -->
+      <div>
+        <label for="category"> 카테고리 선택 </label>
+        <select name="category" id="category">
+          <option value="hanna">한나</option>
+          <option value="sean">션</option>
+          <option value="creed">크리드</option>
+          <option value="mumin">무민</option>
+        </select>
+      </div>
+
+      <!-- 3. 내용 입력 -->
+      <div>
+        <label for="content">내용 입력</label>
+        <textarea
+          name="content"
+          id="content"
+          rows="6"
+          placeholder="내용을 입력하세요."
+        ></textarea>
+      </div>
+
+      <!-- 4. 체크 박스 -->
+      <div>
+        <label for="is-check">체크 박스</label>
+        <input type="checkbox" id="is-check" name="isCheck" value="true" />
+      </div>
+
+      <!-- 4-1. 다중 체크박스 -->
+      <div>
+        <span>다중 체크 박스</span>
+        <input type="checkbox" id="hanna" name="members" value="hanna" />
+        <label for="hanna">한나</label>
+
+        <input type="checkbox" id="sean" name="members" value="sean" />
+        <label for="sean">션</label>
+
+        <input type="checkbox" id="creed" name="members" value="creed" />
+        <label for="creed">크리드</label>
+
+        <input type="checkbox" id="mumin" name="members" value="mumin" />
+        <label for="mumin">무민</label>
+      </div>
+
+      <!-- 5. 라디오 버튼 -->
+      <div>
+        <span>라디오 버튼</span>
+        <label for="radio-yes">예</label>
+        <input
+          type="radio"
+          id="radio-yes"
+          name="radio"
+          value="true"
+        />
+        <label for="rradio-no">아니오</label>
+        <input
+          type="radio"
+          id="radio-no"
+          name="radio"
+          value="false"
+        />
+      </div>
+
+      <!-- 6. 버튼 -->
+      <div>
+        <button type="reset">초기화</button>
+        <button type="button">임시 저장</button>
+        <button type="submit">저장</button>
+      </div>
+    </form>
+  </body>
+</html>

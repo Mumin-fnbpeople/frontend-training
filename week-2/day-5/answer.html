@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML 최종 시험 정답</title>
+    <style>
+      table {
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="images/logo.svg" alt="FC다움 로고" width="140" />
+
+    <h1>고객 요청 접수 가이드</h1>
+
+    <p>
+      요청을 등록하기 전에
+      <strong>주문 번호와 요청 내용</strong>을 먼저 확인하세요.
+    </p>
+
+    <hr />
+
+    <h2>처리 순서</h2>
+    <ol>
+      <li>고객이 요청한 내용을 확인한다.</li>
+      <li>주문 번호와 매장 정보를 확인한다.</li>
+      <li>요청 내용을 담당자에게 전달한다.</li>
+    </ol>
+
+    <h2>처리 기준</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>요청 유형</th>
+          <th>담당자</th>
+          <th>처리 시간</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>결제 문의</td>
+          <td>한나</td>
+          <td>당일</td>
+        </tr>
+        <tr>
+          <td>영수증 문의</td>
+          <td>크리드</td>
+          <td>1일 이내</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>요청 등록</h2>
+    <form>
+      <div>
+        <label for="request-title">요청 제목</label>
+        <input
+          type="text"
+          id="request-title"
+          name="requestTitle"
+          placeholder="요청 제목을 입력하세요."
+          required
+        />
+      </div>
+
+      <div>
+        <label for="request-category">요청 유형</label>
+        <select id="request-category" name="requestCategory">
+          <option value="payment">결제 문의</option>
+          <option value="receipt">영수증 문의</option>
+          <option value="other">기타 문의</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="request-content">요청 내용</label>
+        <textarea
+          id="request-content"
+          name="requestContent"
+          rows="5"
+          placeholder="요청 내용을 입력하세요."
+        ></textarea>
+      </div>
+
+      <div>
+        <input type="checkbox" id="is-urgent" name="isUrgent" />
+        <label for="is-urgent">긴급 요청</label>
+      </div>
+
+      <div>
+        <button type="reset">초기화</button>
+        <button type="submit">등록</button>
+      </div>
+    </form>
+
+    <h2>도움말</h2>
+    <p>
+      <a href="https://www.naver.com/" target="_blank" rel="noopener">
+        도움말 보기
+      </a>
+    </p>
+  </body>
+</html>
